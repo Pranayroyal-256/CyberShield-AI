@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cyber-bg: #080303;
+    --cyber-surface: #120707;
+    --cyber-card: #180A0C;
+    --cyber-red: #FF1744;
+    --cyber-bright-red: #FF003C;
+    --cyber-orange: #FF5722;
+    --cyber-amber: #FFB020;
+    --cyber-white: #F5F5F5;
+    --cyber-muted: #A8A8B3;
+    --cyber-green: #00FF9C;
+    --cyber-cyan: #00F5FF;
+    --cyber-purple: #A855F7;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: #080303;
+    color: #F5F5F5;
+  }
+}
+
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 23, 68, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 87, 34, 0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.inferno-grid-bg {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 23, 68, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(255, 87, 34, 0.1), transparent 45%),
+    linear-gradient(to right, rgba(255, 23, 68, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 87, 34, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.cyber-glass {
+  background: linear-gradient(145deg, rgba(24, 10, 12, 0.86), rgba(10, 4, 5, 0.78));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 23, 68, 0.2);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 245, 245, 0.06);
+}
+
+.inferno-glass {
+  background: linear-gradient(155deg, rgba(24, 10, 12, 0.88), rgba(12, 5, 6, 0.82));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 23, 68, 0.24);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.65),
+    0 0 24px rgba(255, 23, 68, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.inferno-glass-hover {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inferno-glass-hover:hover {
+  border-color: rgba(255, 87, 34, 0.52);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.72),
+    0 0 28px rgba(255, 23, 68, 0.18);
+}
+
+/* Reduce GPU-heavy blur & shadows on mobile devices */
+@media (max-width: 767px) {
+  .cyber-glass,
+  .inferno-glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Inferno scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080303;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 23, 68, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 87, 34, 0.65);
+}
